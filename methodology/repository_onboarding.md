@@ -79,9 +79,9 @@ Documentation inventory
 
 List existing project documents and their locations.
 
-Examples include BRD, roadmap, stack notes, architecture, ADR, FDR, history, changelog, API documentation, operations documentation, and Compose documentation. These names are examples, not required files.
+Examples include BRD, roadmap, stack notes, architecture, ADR, FRD, history, changelog, API documentation, operations documentation, and Compose documentation. These names are examples, not required files.
 
-Reuse those documents. Do not create a duplicate set during discovery.
+Reuse those documents. Do not create a duplicate set during discovery. Duplicate documents, missing ownership, missing cross-references, conflicts, and freshness follow the documentation inventory in [`../skills/repository_analysis.md`](../skills/repository_analysis.md). Detecting an existing duplicate does not authorize merging or deleting it.
 
 ---
 
@@ -95,6 +95,8 @@ When the repository contains the evidence, inventory:
 - Data and persistence artifacts
 - Test, quality, and CI/CD configuration
 - Runtime and deployment configuration (Compose, Dockerfiles, Kubernetes or Helm, environment samples, OpenAPI)
+
+Use the API inventory fields defined in [`../skills/repository_analysis.md`](../skills/repository_analysis.md) Step 3. Do not restate those fields here.
 
 Use the service-inventory fields and the **Configured** / **Running** / **Reachable** distinction in [`../skills/repository_analysis.md`](../skills/repository_analysis.md). A configured service is not proof that it is running or reachable.
 

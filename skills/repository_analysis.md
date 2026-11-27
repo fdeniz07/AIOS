@@ -80,7 +80,7 @@ Optional: existing ADRs, architecture docs, prior reports, or Consumer policies 
 
 ## 6. Outputs
 
-Primary output: an analysis report (Consumer-owned or session artifact as directed by the requester) following the recommended structure in §8 where evidence exists.
+Primary output: the Project Intelligence Report in the current session, following the recommended structure in §8 where evidence exists. No Consumer file is created automatically. A user-requested path is only a possible destination, not authorization to write. Writing remains subject to the current task authorization and [`../AGENTS.md`](../AGENTS.md) §8. This Skill creates no additional approval gate. Consumer-specific findings must not be copied into AIOS Core.
 
 Each material claim should be labeled as:
 
@@ -124,6 +124,19 @@ Perform steps in order. Adjust depth to repository size and requester goals. Pre
 - Identify entry points and major execution paths
 - Examine API and integration boundaries (HTTP, messaging, CLIs, jobs, etc.)
 
+When HTTP evidence exists, record an API inventory with exactly these fields:
+
+| Field | Record |
+|-------|--------|
+| **HTTP Method** | Method evidenced for the endpoint |
+| **Endpoint / Path** | Path evidenced for the endpoint |
+| **Source** | Evidence file path and, when available, the line or symbol |
+| **Authentication Type** | Mechanism name only. Never a secret value |
+
+If a field cannot be established from the evidence, mark it **Unknown**. **Not inspected** means the relevant source has not been inspected. **Inspected, not found** means the relevant source was inspected, but the information was not found. Both cases keep the field value **Unknown**. Do not infer or fabricate a value. If sources disagree, mark **Conflict** and cite each source. Do not guess a method, path, or mechanism.
+
+Do not perform live HTTP calls, network scans, or runtime probing. An endpoint recorded from repository evidence may be **Configured**. That does not mark it **Running** or **Reachable**.
+
 ### Step 4 — Data and persistence
 
 - Identify persistence technologies and storage clients when present
@@ -150,7 +163,7 @@ Examples of relevant artifacts (not a mandatory file list):
 - Stack notes
 - Architecture descriptions
 - ADR
-- FDR
+- FRD
 - History
 - Changelog
 - API documentation
@@ -158,6 +171,14 @@ Examples of relevant artifacts (not a mandatory file list):
 - Compose documentation
 
 For each item found, record the path and what role it appears to serve. If a class of document is absent, mark that class **not found**. If two documents disagree, mark **Conflict** and cite both paths. Do not silently reconcile them.
+
+Also record these documentation observations when they apply:
+
+- **Duplicate documents.** If two documents appear to serve the same role or describe the same fact, cite both paths. Do not merge or delete them.
+- **Missing ownership.** Record an owner only when the document states one. Otherwise mark ownership **Unknown**. Do not invent an owner or a date.
+- **Missing cross-references.** Record a missing link between related documents. Relationship meanings stay in [`../knowledge/project_knowledge_standards.md`](../knowledge/project_knowledge_standards.md) §2.6. Do not restate that section.
+- **Conflicting statements.** The disagreement rule above remains the record. Do not restate Knowledge §2.6.
+- **Stale information.** Use the freshness rule in §11. A document is not **Stale** merely because it has not changed. Do not invent a review date.
 
 ### Step 7 — Operations and service inventory
 
@@ -242,6 +263,8 @@ Recommended sections:
 11. Existing documentation inventory
 12. Risks, gaps, and recommendations
 13. Evidence and limitations
+
+Section 7 uses the API inventory fields defined in Step 3. It does not define a second API table.
 
 Repository Overview, Technology Inventory, Architecture Overview, API and Integration Overview, and CI/CD and Operations remain valid ways to title the matching sections above. Do not invent a parallel document set inside the Consumer repository.
 
