@@ -158,7 +158,7 @@ AIOS/
 ├── scripts/aiosctl.py           # Consumer-facing CLI (sync, version, doctor)
 ├── assets/                      # Branding and diagrams
 ├── lab/aios-demo-api/           # Demo app for CI smoke tests
-├── knowledge/                   # Planned; currently empty
+├── knowledge/                   # Initial Core Knowledge standard (draft); catalog incomplete
 ├── skills/                      # Initial Core skill and conventions
 ├── tests/                       # CLI tests, validation suites; demo API tests under lab/
 └── examples/                    # Documentation-only adoption examples
@@ -287,7 +287,7 @@ See [`ROADMAP.md`](ROADMAP.md) for phased direction.
 | **Modules** | Reusable engineering capabilities | Six draft / experimental packages; no installer or resolver |
 | **workflows/** | End-to-end flows | Initial Core workflow definitions available |
 | **skills/** | Reusable engineering skills | Initial Core skill available; further catalog planned |
-| **knowledge/** | Shared reference knowledge | Planned; currently empty |
+| **knowledge/** | Shared reference knowledge | Initial Core standard present (draft); not a complete library |
 | **validation/** | Read-only framework, Module contract, and documentation checks | Foundation and three validators implemented through Phase 8.4 |
 | **tests/** | Automated checks | Validation foundation, structure, Module contract, and documentation integrity suites; demo API tests |
 | **lab/** | Demo API for CI | Demo only |
@@ -509,7 +509,7 @@ High-level direction (details in [`ROADMAP.md`](ROADMAP.md)):
 2. Architecture and Module foundation — **Completed**
 3. CLI improvements — `aiosctl` implements `sync`, `version`, and `doctor`; `validate` and `init` remain not implemented (see [`ROADMAP.md`](ROADMAP.md) Phase 3).
 4. Workflow and checklist system — **Completed**
-5. Skills and Knowledge — **Completed:** the initial Core Skill definition was created and accepted (its artifact lifecycle remains `draft`); the Knowledge library has not been created and remains planned.
+5. Skills and Knowledge — **Completed:** the initial Core Skill definition was created and accepted (its artifact lifecycle remains `draft`); the initial Core Knowledge standard exists at knowledge/project_knowledge_standards.md and is currently in draft lifecycle status. The broader Knowledge library remains incomplete.
 6. Adaptive Project Intelligence — **Completed** (conceptual / documentation foundation; not an adaptive engine)
 7. Engineering Module catalog / packaging — **Completed** (six draft / experimental packages)
 8. Validation and automation — Validation Foundation and Framework Structure, Module Contract, and Documentation Integrity validators are implemented through Phase 8.4; Phase 8.5 adds GitHub Actions jobs `framework-validation-tests` (including `tests/cli`) and `framework-validation-cli`.

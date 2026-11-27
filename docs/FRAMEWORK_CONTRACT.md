@@ -141,7 +141,7 @@ AIOS
 │                                # Documentation Engineering Module explicitly deferred (not packaged)
 │
 ├── Shared capability areas
-│   ├── knowledge/               # planned (empty)
+│   ├── knowledge/               # partial — initial Core Knowledge standard (draft)
 │   ├── skills/                  # partial — initial Core Skill (artifact lifecycle draft)
 │   ├── workflows/               # active — Phase 4 MVP
 │   ├── templates/               # placeholder
@@ -189,7 +189,7 @@ Relationship rules:
 | `rules/` contents | Mixed generic + education | Education items are migration candidates, not permanent Core identity | Pack-based education rules after approved migration |
 | Modules | Six draft / experimental packages under `modules/` (thin catalog; Documentation Engineering deferred); Module Contract Validation is read-only via `python -m validation`; documentation-only adoption examples and platform integration guides exist | Module Architecture Contract (Section 5); metadata field model in [`MODULE_METADATA.md`](MODULE_METADATA.md); adaptive recommend ≠ auto-apply | Resolver, installer, package manager, autonomous selection engine, or automatic adoption; further Module content beyond current draft / skeleton packages |
 | Adaptive selection | Manual/human+agent judgment via docs | Architectural recommendation pipeline (Section 5) | Optional assisted discovery — not autonomous apply; engine needs separate approval |
-| Content placement | Root `methodology/` active; root `workflows/` holds initial Core Workflow definitions (Phase 4 MVP); root `checklists/` holds initial Core Checklist definitions; root `skills/` holds the initial Core Skill definition (`repository_analysis.md`; artifact lifecycle `draft` — not an exhaustive Skill catalog); two Module-local Skills exist (`architecture-boundary-review`, `implementation-change-hygiene`); root `knowledge/` remains empty; Skill/Knowledge authoring conventions exist (`Draft`); framework validation tests under `tests/` | Module-local assets by default; root shared only for genuine cross-cutting Core resources | Further Core Skills and any Knowledge population under later decisions; additional Module-local skills/knowledge beyond the two draft Skills |
+| Content placement | Root `methodology/` active; root `workflows/` holds initial Core Workflow definitions (Phase 4 MVP); root `checklists/` holds initial Core Checklist definitions; root `skills/` holds the initial Core Skill definition (`repository_analysis.md`; artifact lifecycle `draft` — not an exhaustive Skill catalog); two Module-local Skills exist (`architecture-boundary-review`, `implementation-change-hygiene`); root `knowledge/` holds one draft Core standard (`project_knowledge_standards.md`); no examples and not a complete catalog; Skill/Knowledge authoring conventions exist (`Draft`); framework validation tests under `tests/` | Module-local assets by default; root shared only for genuine cross-cutting Core resources | Further Core Skills and further Knowledge population; additional Module-local skills/knowledge beyond the two draft Skills |
 | Pack manifests | None required | Packs may later use an optional manifest; **not** mandatory in this contract | Evaluate `pack.yaml` need; schema deferred |
 
 ---
@@ -469,7 +469,7 @@ Authoring conventions for Skill and Knowledge **definitions** (Markdown-first me
 | Templates | `templates/` | Placeholder |
 | Checklists | `checklists/` | Implemented (initial Core set: `review`, `release`; education-specific notebook checklist remains separate) |
 | Workflows | `workflows/` | Implemented (Phase 4 MVP: Feature Development, Release) |
-| Knowledge | `knowledge/` | Planned (authoring conventions exist and remain Draft; no Core Knowledge examples) |
+| Knowledge | `knowledge/` | Partial (initial Core standard `project_knowledge_standards.md`, lifecycle `draft`; conventions remain Draft; no Core Knowledge examples; catalog not complete) |
 | Skills | `skills/` | Implemented (initial Core Skill definition: `repository_analysis.md`; artifact lifecycle `draft`; conventions remain Draft; not an exhaustive catalog) |
 | Framework validation tests | `tests/` | Active — CLI and framework validation test suites (`tests/cli/`, `tests/validation_foundation/`, `tests/validation_structure/`, `tests/validation_module_contract/`, `tests/validation_documentation/`); executed by repository CI; not runtime functionality |
 | Validation foundation | `validation/` | Active — shared foundation and read-only validators; invoked via `python -m validation` |
@@ -797,7 +797,7 @@ Always separate:
 | Packs | Optional domain/use-case extensions | Partial |
 | Modules | Reusable engineering capabilities | Architecture approved (Section 5); metadata / lifecycle / validation docs approved; six draft / experimental packages present; not a resolver/installer/runtime |
 | Adaptive selection | Context-based recommend/explain pipeline | Approved design; not automated; engine not implemented |
-| Knowledge | What / why | Planned (conventions Draft; no Core Knowledge example; catalog not populated) |
+| Knowledge | What / why | Partial (initial Core standard, lifecycle `draft`; conventions Draft; no Core Knowledge example; catalog not complete) |
 | Skills | How | Implemented (initial Core Skill definition; artifact lifecycle `draft`; conventions remain Draft; not an exhaustive catalog); two Module-local Skills exist as drafts |
 | Agents | Role profiles | Partial |
 | Workflows | Multi-step processes | Implemented (Phase 4 MVP; RDIV remains methodology guidance) |

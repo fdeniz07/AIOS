@@ -87,7 +87,7 @@ AIOS/                          # Git repository root
 │   ├── 01-core-adoption/
 │   └── 02-module-guided-adoption/
 ├── generators/                # planned – empty
-├── knowledge/                 # planned – empty (no Core Knowledge example; remains Planned)
+├── knowledge/                 # partial – initial Core Knowledge standard (draft); no example; catalog incomplete
 ├── lab/                       # demo – sample FastAPI app for CI
 ├── methodology/               # active
 ├── modules/                   # partial – catalog containing six draft / experimental Modules (Documentation Engineering deferred)
@@ -257,9 +257,9 @@ Directory is active with the Phase 4 Core set. Not a workflow execution engine.
 
 Active directory with initial Core checklists (`review.md`, `release_checklist.md`, and optional `quality.md` — documentation/process hygiene aid). `notebook_creation.md` remains education-specific and separate from Core identity. Directory activity does not change individual checklist artifact lifecycles.
 
-### `knowledge/` — **planned** (empty)
+### `knowledge/` — **partial** (initial Core standard)
 
-Planned and empty. Reserved for genuinely cross-cutting Core Knowledge when authored under [`docs/SKILL_KNOWLEDGE_CONVENTIONS.md`](docs/SKILL_KNOWLEDGE_CONVENTIONS.md) (conventions remain Draft). No Core Knowledge example exists; Knowledge remains Planned.
+Holds the initial cross-cutting Core Knowledge standard at `knowledge/project_knowledge_standards.md` (artifact lifecycle `draft`), authored under [`docs/SKILL_KNOWLEDGE_CONVENTIONS.md`](docs/SKILL_KNOWLEDGE_CONVENTIONS.md) (conventions remain Draft). It states what Consumer project knowledge should record. It does not contain examples, templates, or filled Consumer documents. A broader Knowledge catalog is not complete.
 
 ### `modules/` — **partial** (Engineering Module Catalog)
 
