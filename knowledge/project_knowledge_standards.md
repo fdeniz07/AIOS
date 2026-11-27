@@ -111,6 +111,8 @@ Link to the document that owns the fact. Do not copy it.
 
 If two documents disagree, do not silently merge them. Mark the conflict and cite both paths. Classification of claims and freshness is defined in [`../skills/repository_analysis.md`](../skills/repository_analysis.md) (claim type: Fact, Inference, Recommendation; information status: Verified, Inferred, Unknown, Conflict, Stale). This standard does not restate that procedure.
 
+**Product decision PD-W4-04:** One Consumer document may explicitly supersede another. Record that relationship with a cross-reference between the documents. Superseding is a relationship, not a lifecycle state. The previous document is not automatically deleted, archived, moved, or modified. Persistent decisions and conflict resolution stay with existing Consumer authority and [`../AGENTS.md`](../AGENTS.md) §8. This standard adds no approval gate.
+
 ### 2.7 Naming and language
 
 **Product decision PD-04:** Multilingual documentation conventions are **Consumer-defined**.
@@ -184,6 +186,8 @@ Those decisions are the authority for the rules above. This document does not cl
 | Filled project documents | Consumer owner |
 
 Changes to lifecycle, placement, or L0–L7 meaning are outside this file. They follow [`../docs/SKILL_KNOWLEDGE_CONVENTIONS.md`](../docs/SKILL_KNOWLEDGE_CONVENTIONS.md) and the Framework Contract.
+
+**Product decision PD-W4-05:** Record a named document maintainer only when the Consumer document, or an applicable Consumer policy, explicitly identifies one. If none is identified, record **Unknown**. Consumer ownership in the table above is unchanged. The Consumer records any later change of ownership or named maintainer. This standard creates no new role, authority, or approval gate.
 
 ---
 
