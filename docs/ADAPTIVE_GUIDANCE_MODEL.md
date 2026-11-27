@@ -198,6 +198,16 @@ Core-first **MUST NOT** be interpreted as:
 
 Relevance **MUST NOT** be treated as operational authorization, Consumer Adoption, or AGENTS.md §8 approval.
 
+### Task-relevant Consumer project knowledge
+
+Use Task Context to decide which Consumer project documents inform this task. Carry a document only when it bears on the task scope, constraints, or acceptance. Leave unrelated documents out of the working task context.
+
+When they bear on the task, consider applicable Consumer ADRs (L2), explicitly adopted local policies (L3), and the FRD, architecture, and API documents identified by [../knowledge/project_knowledge_standards.md](../knowledge/project_knowledge_standards.md) §2.5. Do not restate those roles. Keep the evidence path and the claim type and information status defined in [../skills/repository_analysis.md](../skills/repository_analysis.md). Do not invent a second status list.
+
+Project knowledge informs the task. It does not change Consumer product or architecture decisions. Those remain with the Consumer. L2 and L3 stay binding. This rule adds no approval gate and does not change [../AGENTS.md](../AGENTS.md) §8.
+
+If information needed for a decision is **Unknown**, **Conflict**, or **Stale**, clarify it before relying on it when the uncertainty is decision-critical. Otherwise continue within the current task boundaries and keep the uncertainty explicit. Do not stop every task because some unrelated information is unknown or in conflict. Do not treat **Stale** as automatic. Freshness remains the Repository Analysis Skill rule.
+
 ---
 
 ## 7. Process Depth Integration
