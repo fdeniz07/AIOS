@@ -24,6 +24,8 @@ Provide a reusable, stack-agnostic capability for systematically inspecting a so
 
 The procedure is intended to work across diverse repositories (for example JVM / Spring, .NET / ASP.NET Core, Python, JavaScript / TypeScript, frontend or backend apps, monoliths or distributed systems, and infrastructure / DevOps repos). Those stacks are **illustrative only** — none is mandatory.
 
+The reusable outcome is a **Project Intelligence Report**: an evidence-based understanding of a Consumer repository (identity, stack, architecture, documentation, APIs, operational configuration, and access *references*) that later work can reuse. The report is advisory. It does not authorize repository changes.
+
 ---
 
 ## 2. Intended outcome
@@ -34,8 +36,10 @@ A structured analysis report that:
 - Inventories technologies and tooling that were actually observed
 - Describes architecture and boundaries only where evidence supports the claim
 - Separates **facts**, **inferences**, and **recommendations**
+- Separately records information status: **Verified**, **Inferred**, **Unknown**, **Conflict**, or **Stale** (see §8)
+- Inventories existing documentation and operational configuration where evidence exists
 - Names residual risks, gaps, and human follow-ups
-- Cites relevant repository file paths, line references or ranges when available and useful, and symbols, sections, configuration keys or other identifiers where appropriate — without inventing line numbers
+- Cites relevant repository file paths, line references or ranges when available and useful, and symbols, sections, configuration keys or other identifiers where appropriate — without inventing line numbers, versions, ports, or dates
 
 The outcome is understanding and advice — not repository modification.
 
@@ -56,6 +60,8 @@ The outcome is understanding and advice — not repository modification.
 - As authorization to modify code, configs, CI, infrastructure, or dependencies
 - As a substitute for Workflow orchestration or Checklist verification
 - As a security penetration test, formal audit, or compliance certification
+- As a live infrastructure probe: starting services, connecting to databases, or checking reachability is outside default discovery
+- As authorization to copy secrets into documentation, including “demo” credentials
 - When the task is already a narrowly scoped edit with adequate local context and no assessment was requested
 - To invent Module packages, domain curricula, or Consumer product decisions
 
@@ -84,6 +90,8 @@ Each material claim should be labeled as:
 | **Inference** | Reasonable interpretation of evidence; uncertainty stated |
 | **Recommendation** | Advisory suggestion; not an implemented change |
 
+Also record **information status** for material findings (Verified, Inferred, Unknown, Conflict, Stale). Claim type and information status are related and **not interchangeable** — see §8.
+
 Unavailable sections must be marked **unavailable**, **not found**, or **unverified** — do not invent content to fill the template.
 
 ---
@@ -97,7 +105,8 @@ Perform steps in order. Adjust depth to repository size and requester goals. Pre
 - Identify the repository root and VCS context when available
 - Inspect top-level and relevant nested directory structure
 - Identify project and configuration manifests (build, package, workspace, environment samples)
-- Identify documentation and architectural guidance (README, docs/, ADRs, architecture notes)
+- Identify documentation and architectural guidance where it actually exists (for example README, docs trees, ADRs). Do **not** assume a universal directory layout
+- Begin the documentation inventory (completed in Step 6): record documents that are present and their paths; do not create duplicates
 
 ### Step 2 — Technology inventory
 
@@ -128,8 +137,73 @@ Perform steps in order. Adjust depth to repository size and requester goals. Pre
 - Examine CI/CD configuration as evidence of quality gates
 - Review static analysis and quality tooling configuration when present
 - Identify observability and operational practices reflected in the repo
+- Note CI/CD workflow files as **configured** evidence only. A workflow file does not prove a pipeline run succeeded or that a service is running
 
-### Step 6 — Risk assessment
+### Step 6 — Documentation inventory
+
+Identify existing project documents and their **actual locations**. Reuse and cite Consumer-owned documents. Do not create a second copy of the same content and do not assume every repository has the same folders or filenames.
+
+Examples of relevant artifacts (not a mandatory file list):
+
+- BRD
+- Roadmap
+- Stack notes
+- Architecture descriptions
+- ADR
+- FDR
+- History
+- Changelog
+- API documentation
+- Operations documentation
+- Compose documentation
+
+For each item found, record the path and what role it appears to serve. If a class of document is absent, mark that class **not found**. If two documents disagree, mark **Conflict** and cite both paths. Do not silently reconcile them.
+
+### Step 7 — Operations and service inventory
+
+When the repository contains operational evidence, inspect it. Do not require these files to exist:
+
+- Docker Compose files
+- Dockerfiles
+- Kubernetes manifests and Helm charts
+- Application configuration
+- Environment samples (names and structure only — do not dump values)
+- CI/CD workflows
+- OpenAPI and Swagger definitions
+- Runtime and deployment configuration
+
+Where a service is declared, a service inventory may include only fields supported by evidence:
+
+| Field | Record |
+|-------|--------|
+| Service name and purpose | Name and stated or evident role |
+| Category and technology | For example application, database, cache, proxy — only when evidenced |
+| Version | Only when a version is evidenced. Do not guess |
+| Runtime / deployment source | Path of the compose file, Dockerfile, manifest, chart, or workflow |
+| Container hostname and port | Name and port **inside** the container network, when declared |
+| Host binding and port | Host address and published port, when declared |
+| Browser URL or connection endpoint | Only if host, port, and path are evidenced. Label it **Configured** |
+| Health-check configuration | As declared in the artifact |
+| Authentication type | Mechanism name only (for example password, token, mTLS). Never the secret |
+| Credential reference | Variable name or secret reference (for example an environment key). Never the value |
+| Evidence source | Repository path; line reference when available and useful |
+
+Keep these distinctions explicit:
+
+- **Host address** versus **container address**. Do not treat them as the same endpoint.
+- **Configured** versus **Running** versus **Reachable**.
+
+| Status | Meaning |
+|--------|---------|
+| **Configured** | Declared in a repository artifact |
+| **Running** | Observed as a live process. **Not** established by default discovery |
+| **Reachable** | A live connection or health probe succeeded. **Not** established by default discovery |
+
+A configuration entry does **not** prove that a service is currently running or reachable.
+
+Default discovery must **not** start services, connect to databases, run migrations, or perform live infrastructure checks.
+
+### Step 8 — Risk assessment
 
 - Architectural risks supported by evidence
 - Maintainability concerns
@@ -137,7 +211,7 @@ Perform steps in order. Adjust depth to repository size and requester goals. Pre
 - Testing gaps relative to critical paths
 - Potential technical debt signals
 
-### Step 7 — Findings and recommendations
+### Step 9 — Findings and recommendations
 
 - Prioritize findings by impact and confidence
 - Explain impact and cite evidence
@@ -149,22 +223,46 @@ Perform steps in order. Adjust depth to repository size and requester goals. Pre
 
 ## 8. Evidence and reporting requirements
 
-### Recommended report structure
+### Project Intelligence Report
 
-Include a section only when there is evidence, or explicitly mark it unavailable:
+The primary report is a **Project Intelligence Report**. Include a section only when there is evidence, or explicitly mark it **unavailable**, **not found**, or **unverified**. Do not require sections the repository cannot support.
+
+Recommended sections:
 
 1. Executive Summary
-2. Repository Overview
-3. Technology Inventory
-4. Architecture Overview
-5. Component and Dependency Relationships
-6. API and Integration Overview
-7. Data and Persistence
-8. Testing and Quality
-9. CI/CD and Operations
-10. Risks and Technical Debt
-11. Recommendations
-12. Evidence and Limitations
+2. Project identity, purpose, audience, and scope
+3. Technology stack, versions, and tooling
+4. Repository structure
+5. Architecture and major components
+6. Component and dependency relationships
+7. API and external integration inventory
+8. Data and persistence
+9. Testing, quality, and CI/CD
+10. Operations and runtime configuration (service inventory when evidence exists)
+11. Existing documentation inventory
+12. Risks, gaps, and recommendations
+13. Evidence and limitations
+
+Repository Overview, Technology Inventory, Architecture Overview, API and Integration Overview, and CI/CD and Operations remain valid ways to title the matching sections above. Do not invent a parallel document set inside the Consumer repository.
+
+### Claim type and information status
+
+These dimensions are related and **not interchangeable**.
+
+| Dimension | Question it answers | Labels |
+|-----------|---------------------|--------|
+| **Claim type** | What kind of statement is this? | **Fact**, **Inference**, **Recommendation** |
+| **Information status** | What is the state of the supporting evidence? | **Verified**, **Inferred**, **Unknown**, **Conflict**, **Stale** |
+
+| Information status | Meaning |
+|--------------------|---------|
+| **Verified** | The claim was checked against evidence that was actually inspected |
+| **Inferred** | The information status rests on interpretation. Use together with claim type **Inference** when that is the case. Do not relabel an inference as a fact because it seems likely |
+| **Unknown** | Not inspected, or inspected and not found. Say which |
+| **Conflict** | Evidence sources disagree. Cite each source. Do not silently pick one |
+| **Stale** | A source exists, and other inspected evidence shows it is out of date. Do not invent freshness dates |
+
+**Fact** does not always mean **Verified** for the whole system: a fact can be true of a file and still **Stale** relative to code, or in **Conflict** with another file. **Recommendation** is never itself **Verified** repository behavior.
 
 ### Evidence rules
 
@@ -177,7 +275,13 @@ Include a section only when there is evidence, or explicitly mark it unavailable
 - State what was **not** inspected when scope was limited
 - Do not present inferences as facts
 - Do not claim tests, scans, or audits that were not run
-- Do not dump or paraphrase secrets, credentials, tokens, or private keys if encountered — report only that sensitive material appears present and needs human handling
+- Do not present a **Configured** endpoint as **Running** or **Reachable**
+- Do not dump or paraphrase secrets, credentials, tokens, API keys, private keys, or signing secrets
+- Do not dump `.env` or equivalent secret files. Record that a secret file exists, plus variable **names** or secure secret references when useful
+- Username visibility follows Consumer policy and explicit permission. Do not publish usernames by default when policy is silent or restrictive
+- Never write secret **values** into a persistent Project Knowledge document, report file, or other durable artifact — even if the requester asks for a documentation exception
+- Do not infer that demo, sample, or test credentials are safe to publish
+- When sensitive material appears, report only that it is present and needs human handling
 
 ---
 
@@ -196,6 +300,10 @@ This Skill must **not** independently:
 - Create commits, branches, or tags
 - Push or publish changes
 - Access secret stores beyond incidental file sighting, or expose sensitive values in reports
+- Start services or perform live connectivity, health, or database checks as part of default discovery
+- Install a Skill runner, resolver, scanner runtime, automatic documentation generator, or CLI command
+
+Respect Consumer ADRs (**L2**), explicitly adopted Consumer local policies (**L3**), the Framework Contract, and [`../AGENTS.md`](../AGENTS.md). Precedence remains **L0–L7**. Recommendations stay advisory. This Skill adds no approval authority.
 
 Do not treat this Skill as:
 
@@ -219,13 +327,16 @@ Analysis recommendations that would change durable Consumer ADRs or local polici
 
 Final review of analysis does not retroactively authorize repository modifications.
 
+Producing or accepting a Project Intelligence Report does **not** authorize creating or updating Consumer documents. Those writes need the applicable existing approval. This Skill does not add a gate and does not change [`../AGENTS.md`](../AGENTS.md) §8.
+
 ---
 
 ## 11. Failure and uncertainty handling
 
 - If the repository root cannot be determined, stop and ask for a path
 - If access is insufficient, report blocked areas rather than guessing
-- If evidence conflicts (docs vs code), report the conflict with paths
+- If evidence conflicts (docs vs code), report **Conflict** with paths. Do not silently reconcile
+- If a document looks outdated relative to code or other docs, mark **Stale** only when that comparison was actually inspected. Do not invent an “as of” date
 - If architecture style is unclear, say so; do not force a label
 - If security concerns are only heuristic, label them as review areas — not confirmed vulnerabilities
 - If time-boxed, state truncated steps and residual unknowns in Evidence and Limitations
@@ -248,6 +359,7 @@ Link only — do not duplicate methodology or workflow bodies:
 ## Non-goals
 
 - Skill runtime / runner / CLI execute
+- Resolver, scanner runtime, or automatic documentation generator
 - Automatic remediation or “fix the findings” authority
 - Knowledge article authoring inside this Skill
 - Prompt migration or replacement of `prompts/`
