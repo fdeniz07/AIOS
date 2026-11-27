@@ -122,7 +122,7 @@ AIOS/                          # Git repository root
 ├── rules/                     # active – aiosctl sync SOURCE (Core + legacy education rules)
 ├── scripts/                   # active – CLI implementation
 ├── skills/                    # partial – initial Core Skill (repository_analysis.md; artifact lifecycle draft; not a catalog)
-├── templates/                 # placeholder – empty template files
+├── templates/                 # partial – documentation and roadmap skeletons present
 ├── tests/                     # active – CLI and framework validation test suites
 │   ├── cli/
 │   ├── validation_foundation/
@@ -237,9 +237,9 @@ CLI implementation (`aiosctl`).
 
 Logos and architecture / workflow diagrams referenced by `README.md`.
 
-### `templates/` — **placeholder**
+### `templates/` — **partial**
 
-Template filenames exist; file bodies are currently empty.
+Holds Core skeleton templates `documentation_template.md` and `roadmap_template.md`. Bodies are present as reusable skeletons, not filled Consumer documents. Education Pack templates live under `packs/education/templates/` and remain Pack-owned.
 
 ### `lab/aios-demo-api/` — **demo**
 

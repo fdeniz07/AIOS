@@ -144,7 +144,7 @@ AIOS
 │   ├── knowledge/               # partial — initial Core Knowledge standard (draft)
 │   ├── skills/                  # partial — initial Core Skill (artifact lifecycle draft)
 │   ├── workflows/               # active — Phase 4 MVP
-│   ├── templates/               # placeholder
+│   ├── templates/               # partial — Core documentation and roadmap skeletons
 │   ├── checklists/              # active — initial Core set
 │   ├── tests/                   # active — CLI + framework validation suites (not runtime)
 │   └── validation/              # active — shared foundation + read-only validators
@@ -466,7 +466,7 @@ Authoring conventions for Skill and Knowledge **definitions** (Markdown-first me
 | Agent operating manual | `AGENTS.md` | Active |
 | Agent mode rules | `rules/AGENT_RULES.md` | Active (education-leaning content present) |
 | Prompts | `prompts/` | Partial (interaction artifacts; Skills are the canonical reusable capability definitions when authored) |
-| Templates | `templates/` | Placeholder |
+| Templates | `templates/` | Partial (`documentation_template.md` and `roadmap_template.md` present as skeletons; not filled Consumer content) |
 | Checklists | `checklists/` | Implemented (initial Core set: `review`, `release`; education-specific notebook checklist remains separate) |
 | Workflows | `workflows/` | Implemented (Phase 4 MVP: Feature Development, Release) |
 | Knowledge | `knowledge/` | Partial (initial Core standard `project_knowledge_standards.md`, lifecycle `draft`; conventions remain Draft; no Core Knowledge examples; catalog not complete) |
@@ -803,7 +803,7 @@ Always separate:
 | Workflows | Multi-step processes | Implemented (Phase 4 MVP; RDIV remains methodology guidance) |
 | Integrations | External tool guidance | Active documentation-only guides under `docs/integrations/` (four platforms); not platform runtime adapters |
 | Adoption examples | Documentation-only adoption guidance | Active — `examples/01-core-adoption/`, `examples/02-module-guided-adoption/` |
-| Templates | Artifact skeletons | Placeholder |
+| Templates | Artifact skeletons | Partial (`documentation_template.md` and `roadmap_template.md` present as skeletons; not filled Consumer content) |
 | Checklists | Verification lists | Implemented (initial Core set; not an exhaustive catalog) |
 | Module validation expectations | Conceptual Module checks | Expectations in [`MODULE_VALIDATION.md`](MODULE_VALIDATION.md); not all conceptual layers implemented |
 | Framework validation | Read-only contract / CI checks | Phase 8 implemented — `validation/`, test suites under `tests/`, CI integration, `python -m validation`; demo API tests remain separate |

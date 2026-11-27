@@ -252,7 +252,7 @@ Completed means Product Owner–accepted Phase 5 deliverables are implemented in
 | **5.4** Documentation alignment | Framework Contract, ROADMAP, and PROJECT_STRUCTURE updated to reflect the above maturity without changing artifact lifecycles |
 | **5.5** Final audit | PASS WITH FINDINGS — foundation sufficient to close; illustrative conventions path and ROADMAP closure wording corrected in this closure step |
 
-**Knowledge:** remains **Planned** — no Core Knowledge example in Phase 5; `knowledge/` stays empty.
+**Knowledge (Phase 5 historical state):** **Planned** and empty at Phase 5 closure — no Core Knowledge example and no Core Knowledge document had yet been established.
 
 **Approved Phase 5 decisions:**
 
@@ -270,7 +270,9 @@ Completed means Product Owner–accepted Phase 5 deliverables are implemented in
 
 **Non-goals (preserved):** Does not implement a skills execution infrastructure, Knowledge retrieval/RAG/indexing engine, or Skill/Knowledge CLI.
 
-**Closure note:** Phase 5 is **Completed**. Conventions remain **Draft**; the initial Core Skill remains **`draft`** (`0.1.0`, scope `core`); Knowledge remains **Planned** and empty. Skill Runner, discovery/runtime, RAG, CLI integration, automated installation, and Module/domain-specific Skill catalogs remain out of scope (later phases / separate approval).
+**Closure note:** Phase 5 is **Completed**. Conventions remain **Draft**; the initial Core Skill remains **`draft`** (`0.1.0`, scope `core`). At Phase 5 closure, Knowledge remained **Planned** and empty. Skill Runner, discovery/runtime, RAG, CLI integration, automated installation, and Module/domain-specific Skill catalogs remain out of scope (later phases / separate approval).
+
+**Current Knowledge state:** One draft Core standard exists at `knowledge/project_knowledge_standards.md`. No Core Knowledge example exists, and the Knowledge catalog remains incomplete.
 
 ---
 

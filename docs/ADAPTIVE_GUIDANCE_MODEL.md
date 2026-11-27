@@ -163,7 +163,7 @@ Artifacts such as [`../checklists/notebook_creation.md`](../checklists/notebook_
 | **Prompt** | Interaction-specific prompt artifact; **MAY** be referenced by Skills, Workflows, Methodologies, Modules, or Packs | Be listed as a seventh Guidance Type; replace Skill as the canonical reusable capability ([`FRAMEWORK_CONTRACT.md`](FRAMEWORK_CONTRACT.md) §6; [`SKILL_KNOWLEDGE_CONVENTIONS.md`](SKILL_KNOWLEDGE_CONVENTIONS.md)) |
 | **Knowledge** | Reference material (**what** / **why**); **MAY** support recommendations across the six Guidance Types | Be treated as a seventh Guidance Type in this model; become a disguised Skill or Workflow |
 
-Reconsidering Knowledge as an independent Guidance Type requires future real Knowledge artifacts, a clear recommendation need, and a separate Product Owner decision. Root `knowledge/` may be empty; agents **MUST NOT** invent Knowledge content ([`../PROJECT_STRUCTURE.md`](../PROJECT_STRUCTURE.md)).
+Reconsidering Knowledge as an independent Guidance Type requires future real Knowledge artifacts, a clear recommendation need, and a separate Product Owner decision. Root `knowledge/` currently holds one draft Core standard and is not a complete catalog; agents **MUST NOT** invent Knowledge content ([`../PROJECT_STRUCTURE.md`](../PROJECT_STRUCTURE.md)).
 
 ---
 
