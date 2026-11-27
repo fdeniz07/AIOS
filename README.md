@@ -148,10 +148,10 @@ AIOS/
 ├── docs/integrations/           # Coding-assistant integration guides
 ├── rules/                       # Syncable governance rules (aiosctl sync source)
 ├── methodology/                 # RDIV, Architecture First, …
-├── prompts/                     # Reusable prompts (discovery active; others partial)
-├── packs/education/             # Optional education pack (partial)
-├── templates/                   # Placeholders for reusable templates
-├── checklists/                  # Core checklists
+├── prompts/                     # Core prompt library (selected prompts populated; some files still empty)
+├── packs/education/             # Optional Education Pack (partial); templates in packs/education/templates/
+├── templates/                   # Core documentation and roadmap templates
+├── checklists/                  # Core checklists, including optional quality.md
 ├── modules/                     # Six draft / experimental Engineering Modules
 ├── validation/                  # Shared foundation and read-only validators
 ├── workflows/                   # Core workflow definitions
@@ -223,8 +223,13 @@ Details: [`docs/FRAMEWORK_CONTRACT.md`](docs/FRAMEWORK_CONTRACT.md) §8–§9.
 - Generic `AGENTS.md` operating manual (L0–L7 operationalized)
 - Governance rules under `rules/`
 - Engineering methodologies under `methodology/`
-- Discovery prompt skeletons under `prompts/discovery/`
-- Generic architecture review prompt
+- Discovery prompts under `prompts/discovery/` (`repository_analysis`, `risk_assessment`, `implementation_strategy`, `vision_alignment`)
+- Architecture review prompt: `prompts/review/architecture_review.md`
+- Additional populated Core prompts: `prompts/review/readme_review.md`, `prompts/review/roadmap_review.md`, `prompts/implementation/readme_improvement.md`, `prompts/implementation/roadmap_improvement.md`, `prompts/generators/documentation_generator.md`
+- Core templates: `templates/documentation_template.md`, `templates/roadmap_template.md`
+- Education Pack templates under `packs/education/templates/` (Pack remains Partial; not auto-adopted)
+- Optional Core quality checklist: `checklists/quality.md`
+- Community issue templates under `.github/ISSUE_TEMPLATE/` and pull-request template `.github/PULL_REQUEST_TEMPLATE.md`
 - `aiosctl` Consumer-facing CLI (`scripts/aiosctl.py`): `sync`, `version`, `doctor`
 - `aiosctl sync` copies `rules/*.md` → consumer `.agents/` (compatibility contract)
 - Documentation-only adoption examples under `examples/` (Core Adoption; Module-Guided Adoption)
@@ -244,9 +249,8 @@ Details: [`docs/FRAMEWORK_CONTRACT.md`](docs/FRAMEWORK_CONTRACT.md) §8–§9.
 
 ### Partially available
 
-- Broader prompt library (many placeholder files)
-- Templates and checklists (several empty)
-- Optional packs beyond the preserved education AGENTS copy
+- Prompt library is not complete: several education-oriented files under `prompts/generators/`, `prompts/implementation/`, `prompts/review/`, and `prompts/translation/` are still empty
+- Optional Education Pack remains Partial (`packs/education/`; historical `AGENTS.education.md` plus Pack templates; no other Pack is shipped)
 
 ### Available — Validation CI (Phase 8.5)
 
@@ -277,8 +281,8 @@ See [`ROADMAP.md`](ROADMAP.md) for phased direction.
 | **PROJECT_STRUCTURE.md** | Real layout + status | Available |
 | **rules/** | Syncable Core governance guidance | Available |
 | **methodology/** | RDIV and related methods | Available |
-| **prompts/** | Reusable prompt assets | Partial |
-| **packs/** | Optional domain packs (adopted = L5) | Partial |
+| **prompts/** | Core prompt library: discovery, architecture review, and selected review, implementation, and documentation prompts; some files still empty | Partial |
+| **packs/** | Optional Education Pack (Partial lifecycle; templates under `packs/education/templates/`; adopted = L5) | Partial |
 | **Adaptive Project Intelligence docs** | Context, depth, guidance, governance, scenarios, documentation audit | Available (Phase 6 design; not a runtime) |
 | **Modules** | Reusable engineering capabilities | Six draft / experimental packages; no installer or resolver |
 | **workflows/** | End-to-end flows | Initial Core workflow definitions available |
